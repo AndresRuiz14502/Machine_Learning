@@ -1,0 +1,35 @@
+# Datos grandes
+*.csv
+*.zip
+Workshop1/dataSet/*.csv
+
+# Notebooks checkpoints
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/
+
+# Python
+__pycache__/
+*.pyc
+.env
+
+# Submódulo (si no lo quieres trackear)
+Machine_Learning/
+
+# Sistema
+.DS_Store
+Thumbs.db
+
+# Python tooling: bytecode, test cache and virtual environments
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+
+# Local-only report generation, compiled PDFs, auxiliary tests, and raw fallback CSVs
+# (kept locally on disk, excluded from the git branch)
+report/
+tools/
+tests/
+*.pdf
+data/ml-32m/

@@ -1,0 +1,744 @@
+{
+  "global_feature_importance": [
+    {
+      "feature": "drug_mean_rating",
+      "mean_abs_attribution": 0.72805
+    },
+    {
+      "feature": "useful_count_log",
+      "mean_abs_attribution": 0.55698
+    },
+    {
+      "feature": "review_svd_24",
+      "mean_abs_attribution": 0.38901
+    },
+    {
+      "feature": "review_svd_3",
+      "mean_abs_attribution": 0.34877
+    },
+    {
+      "feature": "review_svd_2",
+      "mean_abs_attribution": 0.32591
+    },
+    {
+      "feature": "review_svd_16",
+      "mean_abs_attribution": 0.31221
+    },
+    {
+      "feature": "review_svd_11",
+      "mean_abs_attribution": 0.2918
+    },
+    {
+      "feature": "condition_support_log",
+      "mean_abs_attribution": 0.28165
+    },
+    {
+      "feature": "review_svd_19",
+      "mean_abs_attribution": 0.27539
+    },
+    {
+      "feature": "review_svd_43",
+      "mean_abs_attribution": 0.26903
+    },
+    {
+      "feature": "review_svd_6",
+      "mean_abs_attribution": 0.249
+    },
+    {
+      "feature": "review_svd_23",
+      "mean_abs_attribution": 0.2241
+    },
+    {
+      "feature": "review_svd_32",
+      "mean_abs_attribution": 0.20883
+    },
+    {
+      "feature": "condition_mean_rating",
+      "mean_abs_attribution": 0.20228
+    },
+    {
+      "feature": "review_svd_44",
+      "mean_abs_attribution": 0.20215
+    }
+  ],
+  "qualitative_cases": [
+    {
+      "sample_index": 0,
+      "drugName": "Drospirenone / ethinyl estradiol",
+      "condition": "Birth Control",
+      "rating": 9.0,
+      "y_true": 1,
+      "y_prob": 0.1884,
+      "y_pred": 0,
+      "review_snippet": "No side effects(nausea, headaches,etc) Regulated my period",
+      "top_attributions": [
+        {
+          "feature": "review_svd_16",
+          "attribution": 1.1333
+        },
+        {
+          "feature": "review_svd_14",
+          "attribution": 0.9378
+        },
+        {
+          "feature": "review_svd_24",
+          "attribution": 0.8038
+        },
+        {
+          "feature": "drug_mean_rating",
+          "attribution": -0.7298
+        },
+        {
+          "feature": "review_svd_11",
+          "attribution": -0.5862
+        }
+      ]
+    },
+    {
+      "sample_index": 33,
+      "drugName": "Mirena",
+      "condition": "Abnormal Uterine Bleeding",
+      "rating": 5.0,
+      "y_true": 0,
+      "y_prob": 0.196,
+      "y_pred": 0,
+      "review_snippet": "I had been on the pill since I was 14yrs old for excruciating period cramps along with extremely heavy bleeding (I could go through a super plus tampon in 20min!) Now, at 23, on May 9th I had the Mire",
+      "top_attributions": [
+        {
+          "feature": "useful_count_log",
+          "attribution": -1.3167
+        },
+        {
+          "feature": "condition_mean_rating",
+          "attribution": -0.5426
+        },
+        {
+          "feature": "review_svd_29",
+          "attribution": -0.3976
+        },
+        {
+          "feature": "review_svd_11",
+          "attribution": 0.3537
+        },
+        {
+          "feature": "drug_mean_rating",
+          "attribution": -0.3244
+        }
+      ]
+    },
+    {
+      "sample_index": 66,
+      "drugName": "Olysio",
+      "condition": "Hepatitis C",
+      "rating": 10.0,
+      "y_true": 1,
+      "y_prob": 0.9727,
+      "y_pred": 1,
+      "review_snippet": "Great! Cleared Hep C genotype 1a with twelve weeks of treatments in combination with Sofosbuvir. A miracle!",
+      "top_attributions": [
+        {
+          "feature": "drug_mean_rating",
+          "attribution": 2.2798
+        },
+        {
+          "feature": "drug_support_log",
+          "attribution": 0.9959
+        },
+        {
+          "feature": "review_svd_11",
+          "attribution": -0.647
+        },
+        {
+          "feature": "review_svd_2",
+          "attribution": 0.6294
+        },
+        {
+          "feature": "review_svd_6",
+          "attribution": 0.4545
+        }
+      ]
+    },
+    {
+      "sample_index": 99,
+      "drugName": "Levonorgestrel",
+      "condition": "Birth Control",
+      "rating": 9.0,
+      "y_true": 1,
+      "y_prob": 0.4229,
+      "y_pred": 0,
+      "review_snippet": "I have had liletta for almost 3 months now and I'm loving it. I was nervous to get it put in because I have a low pain tolerance and it did hurt a lot for about a minute when they were positioning it.",
+      "top_attributions": [
+        {
+          "feature": "review_svd_3",
+          "attribution": -1.2593
+        },
+        {
+          "feature": "useful_count_log",
+          "attribution": -1.044
+        },
+        {
+          "feature": "review_svd_6",
+          "attribution": -0.7907
+        },
+        {
+          "feature": "review_svd_16",
+          "attribution": 0.5895
+        },
+        {
+          "feature": "review_svd_43",
+          "attribution": -0.5756
+        }
+      ]
+    },
+    {
+      "sample_index": 132,
+      "drugName": "Venlafaxine",
+      "condition": "Anxiety",
+      "rating": 8.0,
+      "y_true": 1,
+      "y_prob": 0.3661,
+      "y_pred": 0,
+      "review_snippet": "Psych prescribed Venlafaxine, Neulactil + Mirtazapine (have been on Mirtazapine for 2 years). So far taking Venlafaxine I am energetic, I am thinking clearly, feel more confident & I am not emotional ",
+      "top_attributions": [
+        {
+          "feature": "useful_count_log",
+          "attribution": -0.5178
+        },
+        {
+          "feature": "review_svd_2",
+          "attribution": -0.5149
+        },
+        {
+          "feature": "review_svd_16",
+          "attribution": 0.4544
+        },
+        {
+          "feature": "review_svd_24",
+          "attribution": 0.4168
+        },
+        {
+          "feature": "review_svd_40",
+          "attribution": -0.3952
+        }
+      ]
+    },
+    {
+      "sample_index": 165,
+      "drugName": "Ursodiol",
+      "condition": "Gallbladder Disease",
+      "rating": 2.0,
+      "y_true": 0,
+      "y_prob": 0.1499,
+      "y_pred": 0,
+      "review_snippet": "When I started the medication I had some loose stool, then 11 days after taking it I started to have horrible pain in my hands. Then my biceps and wrists were hurting so bad. I stopped taking the medi",
+      "top_attributions": [
+        {
+          "feature": "condition_support_log",
+          "attribution": 1.3611
+        },
+        {
+          "feature": "review_svd_16",
+          "attribution": -0.8268
+        },
+        {
+          "feature": "review_svd_24",
+          "attribution": 0.5908
+        },
+        {
+          "feature": "review_svd_3",
+          "attribution": -0.5608
+        },
+        {
+          "feature": "review_svd_11",
+          "attribution": -0.5589
+        }
+      ]
+    },
+    {
+      "sample_index": 198,
+      "drugName": "Risperidone",
+      "condition": "Bipolar Disorde",
+      "rating": 6.0,
+      "y_true": 0,
+      "y_prob": 0.2115,
+      "y_pred": 0,
+      "review_snippet": "I left a review once before, but have to add to it. I took this medicine for awhile & it helped stabilize my mood. Everything was great, until one day I noticed I was secreting breast milk. The doctor",
+      "top_attributions": [
+        {
+          "feature": "review_svd_16",
+          "attribution": -1.1348
+        },
+        {
+          "feature": "review_svd_43",
+          "attribution": 0.7378
+        },
+        {
+          "feature": "review_svd_15",
+          "attribution": 0.5161
+        },
+        {
+          "feature": "drug_mean_rating",
+          "attribution": -0.4526
+        },
+        {
+          "feature": "review_svd_11",
+          "attribution": -0.3697
+        }
+      ]
+    },
+    {
+      "sample_index": 231,
+      "drugName": "Dulaglutide",
+      "condition": "Diabetes, Type 2",
+      "rating": 8.0,
+      "y_true": 1,
+      "y_prob": 0.2409,
+      "y_pred": 0,
+      "review_snippet": "Took my first dose 4 days ago, Having indigestion and nausea. Hoping I can lose some weight on this because it does kill cravings. I was on tanzeum and had absolutely no side effects but it is cost pr",
+      "top_attributions": [
+        {
+          "feature": "drug_mean_rating",
+          "attribution": -1.0425
+        },
+        {
+          "feature": "review_svd_44",
+          "attribution": -0.4982
+        },
+        {
+          "feature": "review_svd_24",
+          "attribution": 0.3787
+        },
+        {
+          "feature": "review_svd_16",
+          "attribution": 0.2792
+        },
+        {
+          "feature": "review_svd_38",
+          "attribution": 0.233
+        }
+      ]
+    },
+    {
+      "sample_index": 264,
+      "drugName": "Imipramine",
+      "condition": "Depression",
+      "rating": 10.0,
+      "y_true": 1,
+      "y_prob": 0.2114,
+      "y_pred": 0,
+      "review_snippet": "I was prescribed this med for depression which is also effective at bedtime for sleep & fibromyalgia pain. The pain improved significantly and I felt more rested the next day. A dry mouth is the main ",
+      "top_attributions": [
+        {
+          "feature": "drug_mean_rating",
+          "attribution": -1.7902
+        },
+        {
+          "feature": "review_svd_44",
+          "attribution": 1.0096
+        },
+        {
+          "feature": "review_svd_40",
+          "attribution": -0.6868
+        },
+        {
+          "feature": "review_svd_3",
+          "attribution": -0.6142
+        },
+        {
+          "feature": "review_svd_47",
+          "attribution": 0.4757
+        }
+      ]
+    },
+    {
+      "sample_index": 297,
+      "drugName": "Vyvanse",
+      "condition": "ADHD",
+      "rating": 10.0,
+      "y_true": 1,
+      "y_prob": 0.7379,
+      "y_pred": 1,
+      "review_snippet": "I'm 11 and I take it. Before I got in trouble a lot, but now I'm fine.",
+      "top_attributions": [
+        {
+          "feature": "drug_mean_rating",
+          "attribution": 0.6833
+        },
+        {
+          "feature": "useful_count_log",
+          "attribution": 0.5822
+        },
+        {
+          "feature": "review_svd_30",
+          "attribution": 0.3965
+        },
+        {
+          "feature": "review_svd_40",
+          "attribution": 0.3963
+        },
+        {
+          "feature": "review_word_count_log",
+          "attribution": -0.3944
+        }
+      ]
+    },
+    {
+      "sample_index": 330,
+      "drugName": "Sprintec",
+      "condition": "Birth Control",
+      "rating": 9.0,
+      "y_true": 1,
+      "y_prob": 0.9087,
+      "y_pred": 1,
+      "review_snippet": "I love it however I did have a few problems with it. During my first pack I had my period from day one on the pill, till I started the second pack. Now about to start my third and I don't have my peri",
+      "top_attributions": [
+        {
+          "feature": "review_svd_24",
+          "attribution": 1.488
+        },
+        {
+          "feature": "review_svd_44",
+          "attribution": 0.674
+        },
+        {
+          "feature": "drug_mean_rating",
+          "attribution": -0.5411
+        },
+        {
+          "feature": "cond_Birth Control",
+          "attribution": 0.4998
+        },
+        {
+          "feature": "review_svd_17",
+          "attribution": 0.4389
+        }
+      ]
+    },
+    {
+      "sample_index": 363,
+      "drugName": "Lexapro",
+      "condition": "Depression",
+      "rating": 9.0,
+      "y_true": 1,
+      "y_prob": 0.9132,
+      "y_pred": 1,
+      "review_snippet": "I've had depression, anxiety and anger issue and this medicine has been the best for me. I noticed a difference with my emotions within a week or two of taking this medicine. I would recommend it to a",
+      "top_attributions": [
+        {
+          "feature": "review_svd_3",
+          "attribution": 1.1679
+        },
+        {
+          "feature": "review_svd_44",
+          "attribution": 0.904
+        },
+        {
+          "feature": "useful_count_log",
+          "attribution": 0.8489
+        },
+        {
+          "feature": "review_svd_11",
+          "attribution": -0.768
+        },
+        {
+          "feature": "review_svd_25",
+          "attribution": 0.6801
+        }
+      ]
+    },
+    {
+      "sample_index": 396,
+      "drugName": "Plan B",
+      "condition": "Emergency Contraception",
+      "rating": 10.0,
+      "y_true": 1,
+      "y_prob": 0.6372,
+      "y_pred": 1,
+      "review_snippet": "Success - Promised myself that I would come back & write a review of my experience so here we go. First time having sex and it was the day after my period ended & didn't use a condom so I took plan B ",
+      "top_attributions": [
+        {
+          "feature": "drug_mean_rating",
+          "attribution": 1.1563
+        },
+        {
+          "feature": "review_svd_3",
+          "attribution": -0.661
+        },
+        {
+          "feature": "review_svd_38",
+          "attribution": -0.5625
+        },
+        {
+          "feature": "useful_count_log",
+          "attribution": -0.5577
+        },
+        {
+          "feature": "review_svd_23",
+          "attribution": 0.5232
+        }
+      ]
+    },
+    {
+      "sample_index": 429,
+      "drugName": "Buprenorphine / naloxone",
+      "condition": "Opiate Dependence",
+      "rating": 10.0,
+      "y_true": 1,
+      "y_prob": 0.9951,
+      "y_pred": 1,
+      "review_snippet": "4 years been sober works great!!!!",
+      "top_attributions": [
+        {
+          "feature": "review_svd_2",
+          "attribution": 3.2793
+        },
+        {
+          "feature": "review_svd_3",
+          "attribution": 1.7756
+        },
+        {
+          "feature": "review_svd_32",
+          "attribution": -0.6561
+        },
+        {
+          "feature": "drug_mean_rating",
+          "attribution": 0.6539
+        },
+        {
+          "feature": "review_svd_27",
+          "attribution": -0.5716
+        }
+      ]
+    },
+    {
+      "sample_index": 462,
+      "drugName": "Tussionex Pennkinetic",
+      "condition": "Cough",
+      "rating": 10.0,
+      "y_true": 1,
+      "y_prob": 0.9118,
+      "y_pred": 1,
+      "review_snippet": "This is the best cough medicine out there. Whenever I get chest colds that keep me up at night coughing, I request this. I have been doing this for 10 yrs. Seriously if you want to stop your cough - r",
+      "top_attributions": [
+        {
+          "feature": "drug_mean_rating",
+          "attribution": 1.9847
+        },
+        {
+          "feature": "review_svd_2",
+          "attribution": 0.9146
+        },
+        {
+          "feature": "drug_support_log",
+          "attribution": 0.4785
+        },
+        {
+          "feature": "review_svd_40",
+          "attribution": 0.427
+        },
+        {
+          "feature": "review_svd_23",
+          "attribution": 0.3582
+        }
+      ]
+    }
+  ],
+  "failure_modes": {
+    "high_confidence_false_positives": [
+      {
+        "sample_index": 291,
+        "drugName": "Tresiba",
+        "condition": "Diabetes, Type 1",
+        "rating": 4.0,
+        "y_true": 0,
+        "y_prob": 0.9769,
+        "y_pred": 1,
+        "review_snippet": "I've been a Type I diabetic for 14 years and just recently (within the past month) made the switch from Lantus to Tresiba. I have had constant headaches in the afternoons since switching and today is ",
+        "top_attributions": [
+          {
+            "feature": "drug_mean_rating",
+            "attribution": 2.2549
+          },
+          {
+            "feature": "drug_support_log",
+            "attribution": 0.9421
+          },
+          {
+            "feature": "condition_support_log",
+            "attribution": 0.7939
+          },
+          {
+            "feature": "condition_mean_rating",
+            "attribution": 0.745
+          },
+          {
+            "feature": "review_svd_24",
+            "attribution": -0.5115
+          }
+        ]
+      },
+      {
+        "sample_index": 480,
+        "drugName": "Copper",
+        "condition": "Birth Control",
+        "rating": 5.0,
+        "y_true": 0,
+        "y_prob": 0.9245,
+        "y_pred": 1,
+        "review_snippet": "I am 20 years old, never been pregnant and got the Paragard last year. Insertion was painful but bearable and I was sore for a day or two after. I love how low-maintenance it is and that it lasts so l",
+        "top_attributions": [
+          {
+            "feature": "review_svd_16",
+            "attribution": 0.7054
+          },
+          {
+            "feature": "review_svd_11",
+            "attribution": 0.5855
+          },
+          {
+            "feature": "review_svd_43",
+            "attribution": 0.5079
+          },
+          {
+            "feature": "review_svd_44",
+            "attribution": 0.4989
+          },
+          {
+            "feature": "useful_count_log",
+            "attribution": -0.4911
+          }
+        ]
+      },
+      {
+        "sample_index": 159,
+        "drugName": "Phentermine",
+        "condition": "Weight Loss",
+        "rating": 5.0,
+        "y_true": 0,
+        "y_prob": 0.919,
+        "y_pred": 1,
+        "review_snippet": "Hey everyone! I found all of these post super helpful! I just started phentermine 37.5 yesterday 04/12/2016 and I'm super excited to see how it will work for me. I currently weigh 248 and it drives me",
+        "top_attributions": [
+          {
+            "feature": "drug_mean_rating",
+            "attribution": 1.5017
+          },
+          {
+            "feature": "review_svd_35",
+            "attribution": 0.5938
+          },
+          {
+            "feature": "review_svd_43",
+            "attribution": 0.5872
+          },
+          {
+            "feature": "drug_support_log",
+            "attribution": -0.4556
+          },
+          {
+            "feature": "review_svd_24",
+            "attribution": 0.4069
+          }
+        ]
+      }
+    ],
+    "high_confidence_false_negatives": [
+      {
+        "sample_index": 446,
+        "drugName": "Novolog",
+        "condition": "Diabetes, Type 2",
+        "rating": 8.0,
+        "y_true": 1,
+        "y_prob": 0.0221,
+        "y_pred": 0,
+        "review_snippet": "Novolog pen does not glide well when giving yourself a shot. The medication worked well for me with minimal side affects. I have been on it for 2 yrs, but my coupon has expired & I cannot afford it no",
+        "top_attributions": [
+          {
+            "feature": "drug_mean_rating",
+            "attribution": -3.5448
+          },
+          {
+            "feature": "useful_count_log",
+            "attribution": -0.6231
+          },
+          {
+            "feature": "review_svd_19",
+            "attribution": -0.5559
+          },
+          {
+            "feature": "review_svd_24",
+            "attribution": 0.4673
+          },
+          {
+            "feature": "review_svd_27",
+            "attribution": 0.4138
+          }
+        ]
+      },
+      {
+        "sample_index": 53,
+        "drugName": "Ethinyl estradiol / norgestimate",
+        "condition": "Acne",
+        "rating": 9.0,
+        "y_true": 1,
+        "y_prob": 0.0334,
+        "y_pred": 0,
+        "review_snippet": "Before getting on this, I was experiencing severe acne after having tried a new skincare system & foundation. I didn't even know I was capable of having skin that bad. I was so embarrassed. I had neve",
+        "top_attributions": [
+          {
+            "feature": "review_svd_6",
+            "attribution": 1.0665
+          },
+          {
+            "feature": "review_svd_11",
+            "attribution": -0.8632
+          },
+          {
+            "feature": "review_svd_24",
+            "attribution": -0.6951
+          },
+          {
+            "feature": "review_svd_16",
+            "attribution": -0.6921
+          },
+          {
+            "feature": "cond_Acne",
+            "attribution": 0.6391
+          }
+        ]
+      },
+      {
+        "sample_index": 42,
+        "drugName": "Dulaglutide",
+        "condition": "Diabetes, Type 2",
+        "rating": 10.0,
+        "y_true": 1,
+        "y_prob": 0.0572,
+        "y_pred": 0,
+        "review_snippet": "Holy moly. I am 4 weeks into this medication and I feel horrid! My doc told me to stick with it. First week I vomited and felt like I had the flu for 4 days. The second injection was just a little mot",
+        "top_attributions": [
+          {
+            "feature": "drug_mean_rating",
+            "attribution": -1.0828
+          },
+          {
+            "feature": "review_svd_13",
+            "attribution": 0.5584
+          },
+          {
+            "feature": "review_svd_11",
+            "attribution": -0.4976
+          },
+          {
+            "feature": "review_svd_2",
+            "attribution": -0.4377
+          },
+          {
+            "feature": "review_svd_19",
+            "attribution": -0.3256
+          }
+        ]
+      }
+    ]
+  }
+}
