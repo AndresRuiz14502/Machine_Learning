@@ -30,6 +30,15 @@ venv/
 # (kept locally on disk, excluded from the git branch)
 report/
 tools/
-tests/
+tests/*
+!tests/test_workshop6.py
+# Final report PDF is submitted through the course platform only (never committed)
 *.pdf
+!runs/workshop6/*.csv
+docs/w6/*.aux
+docs/w6/*.log
+docs/w6/*.blg
+docs/w6/*.bbl
+docs/w6/*.out
+docs/w6/main.pdf
 data/ml-32m/
