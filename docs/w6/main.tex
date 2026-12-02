@@ -1,0 +1,170 @@
+\documentclass[conference]{IEEEtran}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{cite}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+
+\graphicspath{{../../runs/workshop6/}{figures/}}
+\setlength{\textfloatsep}{5pt plus 1pt minus 1pt}
+\setlength{\dbltextfloatsep}{5pt plus 1pt minus 1pt}
+\setlength{\abovecaptionskip}{2pt}
+\setlength{\belowcaptionskip}{1pt}
+
+\title{Cross-Domain Transfer Learning and Generative Balancing for Clinical Drug Outcome and Pharmacovigilance Prediction}
+
+\author{
+\IEEEauthorblockN{Andr\'es Felipe Ruiz Vasallo, Josep Emanuel Le\'on Joya, and Matthew Stev Toro Mondrag\'on}
+\IEEEauthorblockA{Team 7, Computer Engineering Program, School of Engineering\\
+Universidad Distrital Francisco Jos\'e de Caldas, Bogot\'a, Colombia\\
+Email: \{afruizv, jeleonj, mstorom\}@udistrital.edu.co}
+}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Patient-written drug reviews carry evidence of therapeutic response and severe intolerance, yet models built on consumer rating platforms face vocabulary mismatch, imbalanced adverse outcomes, hidden data duplication, and strict accountability when they are moved to medical decisions. We adapt collaborative, autoencoder, and generative models pretrained on 32 million movie ratings to 215,063 University of California Irvine drug reviews through a leak-free 64-dimensional clinical representation, compare every transferred component with an identically trained random-initialization control, and evaluate calibrated operating points, decision curves, token attributions, and subgroup audits on a test subset purged of 32,216 reviews duplicated from training. A clinical multilayer perceptron trained from scratch reaches 0.8664 de-duplicated discrimination (0.8783 on the full test set) and 0.9514 screening sensitivity, while movie-domain initialization adds no measurable gain over random initialization (0.8569 versus 0.8572 across three seeds), frozen reuse falls to 0.7252, synthetic minority vectors remain perfectly separable from real ones, and cost-sensitive training detects 0.8584 of severe adverse reports.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Clinical decision support, domain adaptation, drug review mining, generative adversarial networks, integrated gradients, pharmacovigilance, transfer learning.
+\end{IEEEkeywords}
+
+\section{Introduction}
+Post-marketing pharmacovigilance and outpatient medication management depend on timely detection of therapeutic failure and adverse drug reactions that emerge outside controlled trials~\cite{esteva2019guide,grasser2018aspect}. Consumer recommender benchmarks such as MovieLens 32M offer abundant interaction logs for collaborative, representation, and generative learning~\cite{harper2015movielens}, but clinical use introduces asymmetric error costs in which a missed toxicity signal can harm a patient~\cite{vickers2006decision,caruana2015intelligible}. Across five preceding workshops on MovieLens 32M we built regularized bias and matrix factorization baselines~\cite{koren2009matrix}, a hybrid neural collaborative filter~\cite{he2017neural}, Dueling Double Deep Q-Network slate policies~\cite{mnih2015human,wang2016dueling,vanhasselt2016deep}, 64-dimensional standard and variational autoencoders~\cite{hinton2006reducing,kingma2014auto,higgins2017beta}, and tabular Wasserstein and conditional generative adversarial networks~\cite{goodfellow2014generative,gulrajani2017improved,mirza2014conditional}.
+
+Moving these preference-learning pipelines to the University of California Irvine (UCI) Drug Review corpus of Gr\"a\ss er et al.~\cite{grasser2018aspect} is a heterogeneous domain adaptation problem~\cite{pan2010survey}: patient narratives about symptom relief, withdrawal, and side effects share no feature semantics with movie ratings. When source and target feature spaces diverge, frozen parameter reuse can cause negative transfer, while fine-tuning may still help only through better-conditioned initialization~\cite{weiss2016survey,raghu2019transfusion}. Medical data mining further demands chronological partitioning and training-only statistics to avoid target and temporal leakage~\cite{kaufman2012leakage}, and synthetic minority generation in the style of medical GAN augmentation~\cite{fridadar2018gan} must be benchmarked against cost-sensitive weighting and calibration~\cite{guo2017calibration}.
+
+Aggregate ranking metrics cannot justify clinical adoption on their own. Decision support requires threshold-specific sensitivity, specificity, predictive values, and net benefit across clinician risk tolerances~\cite{vickers2006decision}, feature attribution to verify which patient phrases drive each prediction~\cite{sundararajan2017axiomatic}, audits of hidden stratification across conditions and cohorts~\cite{gianfrancesco2018potential,oakdenrayner2020hidden}, and lifecycle controls aligned with Software as a Medical Device (SaMD) regulation~\cite{fda2021samd}. This study unifies the five-workshop stack into an auditable clinical prediction framework on 215,063 drug reviews, measures each transferred component against an identically trained random-initialization control, and reports results on a de-duplicated test subset after discovering that most official test reviews also appear verbatim in the training split.
+
+\section{Methods and Materials}
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.62\textwidth,trim=15 26 15 26,clip]{fig1_transfer_architecture.png}
+\caption{Cross-domain transfer and clinical validation architecture linking MovieLens 32M checkpoints (Workshops 1--5) to the UCI Drug Review corpus ($N=215,063$) through a leak-free 64-D representation, multi-paradigm adaptation, and SaMD-oriented evaluation.}
+\label{fig:architecture}
+\end{figure*}
+
+Figure~\ref{fig:architecture} summarizes the methodology. The UCI corpus contains 161,297 official training and 53,766 official test reviews covering 3,295 training drugs and 782 conditions. The official training set is split chronologically at February 8, 2017 into 137,102 training and 24,195 validation reviews (through December 12, 2017), and the test set is used only for final evaluation. Two binary endpoints are derived from the 1--10 rating: therapeutic satisfaction (\texttt{positive\_outcome}, rating $\ge 7$, prevalence 0.6842 in train and 0.6592 in test) and severe intolerance or treatment failure (\texttt{adverse\_risk}, rating $\le 3$, prevalence 0.1969 in train and 0.2202 in test).
+
+Preprocessing decodes HTML entities, maps web-scraping artifacts in the condition field to \texttt{Unknown}, and keeps negation and temporal modifiers (\texttt{no}, \texttt{not}, \texttt{never}, \texttt{without}, \texttt{before}, \texttt{after}) that standard stop-word lists remove. To match the 64-D input of the Workshop 4 and 5 checkpoints, a 25,000-term sublinear TF-IDF vectorizer (1--2 grams) and a 48-component truncated SVD (6.61\% explained variance) are fitted on training narratives only. The 48 text axes are concatenated with eight continuous features (empirical-Bayes shrunk mean rating per drug and per condition with $m = 10$, log support counts, log helpfulness votes, log character and word length, normalized year) and eight condition indicators (seven most frequent conditions plus \texttt{Other}). Training rows receive five-fold out-of-fold priors so that a review never contributes to its own drug or condition prior. Features are standardized with training statistics and mapped to $[-1,1]$ for GAN synthesis.
+
+Transfer is evaluated across four families. Workshop 1 analogues (shrunk drug-condition bias, $L_2$ logistic regression, histogram gradient boosting) provide non-neural anchors. Workshop 4 encoders (\texttt{ae\_best.pt}, 32 matched tensors; $\beta$-VAE \texttt{vae\_best.pt}, 34 tensors) are reused frozen with a trained head (Strategy A) or fine-tuned in two phases, 4 frozen-encoder epochs at $10^{-3}$ followed by 14 end-to-end epochs at $4\times10^{-4}$ (Strategy B). Strategy B is repeated with a randomly initialized encoder under the identical schedule, which isolates the effect of the MovieLens weights, and with an encoder pretrained by reconstruction on the clinical training vectors. Workshop 2's \texttt{HybridNeuMF} transfers 23 interaction-tower and fusion-head tensors into \texttt{HybridDrugNet}, which learns fresh embeddings for 3,296 drug and 783 condition indices; its scratch control uses the same schedule. The Workshop 3 Q-network is excluded because cross-sectional reviews have no sequential state transitions or action slates. Workshop 5 conditional and Wasserstein GAN architectures (gradient penalty $\lambda = 10$, 4 critic steps per generator step) are retrained on clinical vectors to synthesize minority profiles, compared against cost-sensitive loss (\texttt{pos\_weight} $= N_{\text{neg}}/N_{\text{pos}}$) and Gaussian jitter oversampling. All balancing variants use \texttt{ClinicalMLP}, a new batch-normalized classifier ($64 \rightarrow 128 \rightarrow 64 \rightarrow 1$) trained from scratch.
+
+Evaluation reports sensitivity, specificity, positive and negative predictive value (PPV, NPV), ROC-AUC, PR-AUC, Brier score, 10-bin expected calibration error (ECE), and 400-resample bootstrap 95\% intervals. Validation probabilities fix three operating points besides $t = 0.5$: screening (validation sensitivity $\ge 0.90$), Youden's $J$, and confirmation (validation specificity $\ge 0.90$). Decision curve analysis computes $\text{NB}(p_t) = \text{TP}/N - (\text{FP}/N)\,p_t/(1-p_t)$. Because Drugs.com republishes the same review under brand and generic names, every metric is also reported on the de-duplicated test subset of 21,550 reviews whose exact text never appears in training or validation. Transfer-versus-control comparisons are repeated over three seeds. A held-out classifier two-sample test measures whether synthetic GAN vectors are distinguishable from real minority vectors. Integrated Gradients (50 midpoint steps, standardized-mean baseline) explains the selected champion on 1,000 de-duplicated test reviews, and a first-order gradient-times-TF-IDF backprojection through the scaler and SVD matrix ranks the review n-grams behind each case.
+
+Several assumptions bound the conclusions. Voluntary online reviews over-represent extreme experiences, rating thresholds conflate efficacy with tolerability and cost, the 48 SVD axes discard word order, and the corpus lacks age, sex, race, dosage, comorbidity, and laboratory data, so demographic fairness cannot be audited.
+
+\section{Results and Discussion}
+\subsection{Software Quality, Unit, Integration, and Acceptance Testing}
+An automated \texttt{pytest} suite of 20 deterministic tests guards reproducibility and leakage. Ten unit tests check HTML decoding and negation retention, condition sanitization, chronological ordering, 64-D feature extraction with cold-start drugs, duplicate flagging and out-of-fold priors, GAN range inversion, clinical metric identities, threshold monotonicity, checkpoint tensor matching (32, 34, and 23 tensors), and Integrated Gradients completeness (residual 0.000067 logits). Five integration tests cover GAN synthesis, checkpoint inference, recomputation of every reported metric on the full and de-duplicated test sets from saved probabilities, fairness tables, and interpretability artifacts computed on the champion. Five acceptance tests enforce the page budget, a three-sentence abstract, citations confined to the Introduction, the absence of lists, a 600-word deployment assessment, and traceability of quoted numbers to the JSON logs; all 20 pass. Full training took 1,524.9 seconds on an NVIDIA GeForce GTX 1650.
+
+\subsection{Cross-Domain Transfer, Ablations, and Minority Balancing}
+\begin{table*}[!t]
+\centering
+\caption{Master Comparison (W1--W6) on \texttt{positive\_outcome} (Rating $\ge 7$). Metrics at $t = 0.5$ on the Full Test Set ($N = 53,766$) unless Noted; AUC-D Is ROC-AUC on the De-Duplicated Subset ($N = 21,550$), with Mean $\pm$ SD over Three Seeds Where Run.}
+\label{tab:master_results}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llcccccccccc}
+\toprule
+\textbf{Model / Operating Mode} & \textbf{Origin / Strategy} & \textbf{Sens.} & \textbf{Spec.} & \textbf{PPV} & \textbf{NPV} & \textbf{AUC} & \textbf{AUC-D} & \textbf{AUC-D (3 seeds)} & \textbf{ECE} & \textbf{Net Ben.} \\
+\midrule
+W1 Drug+Condition Bias & W1 shrunk additive priors & 0.9100 & 0.2496 & 0.7011 & 0.5893 & 0.6904 & 0.6942 & -- & 0.0203 & 0.3441 \\
+W1 Logistic Regression & W1 linear $L_2$ & 0.7328 & 0.7885 & 0.8701 & 0.6041 & 0.8390 & 0.8311 & -- & 0.1216 & 0.4109 \\
+W1 HistGradientBoosting & W1 boosted trees & 0.7591 & 0.8042 & 0.8823 & 0.6332 & 0.8643 & 0.8460 & -- & 0.1097 & 0.4336 \\
+W4 MovieLens AE, frozen & Strategy A (32 tensors) & 0.6110 & 0.7250 & 0.8112 & 0.4908 & 0.7311 & 0.7252 & -- & 0.1438 & 0.3090 \\
+W4 MovieLens $\beta$-VAE, frozen & Strategy A (34 tensors) & 0.8187 & 0.3484 & 0.7084 & 0.4984 & 0.6531 & 0.6476 & -- & 0.0752 & 0.3175 \\
+W4 MovieLens AE, fine-tuned & Strategy B & 0.7433 & 0.8221 & 0.8899 & 0.6235 & 0.8672 & 0.8567 & $0.8569 \pm 0.0001$ & 0.1159 & 0.4293 \\
+W4 Random-init AE, fine-tuned & Control, same schedule & 0.7460 & 0.8230 & 0.8907 & 0.6263 & 0.8686 & 0.8575 & $0.8572 \pm 0.0003$ & 0.1158 & 0.4314 \\
+W4 Medical-pretrained AE & Domain-adaptive + B & 0.7487 & 0.8177 & 0.8882 & 0.6272 & 0.8657 & 0.8550 & -- & 0.1142 & 0.4314 \\
+W2 HybridDrugNet, transferred & W2 backbone (23 tensors) & 0.7316 & 0.8285 & 0.8919 & 0.6148 & 0.8613 & 0.8516 & $0.8507 \pm 0.0011$ & 0.1171 & 0.4238 \\
+W2 HybridDrugNet, scratch & Control, same schedule & 0.7375 & 0.8208 & 0.8884 & 0.6179 & 0.8606 & 0.8512 & $0.8513 \pm 0.0003$ & 0.1184 & 0.4251 \\
+ClinicalMLP, cost-sensitive & W6 scratch, \texttt{pos\_weight} & 0.7609 & 0.8265 & 0.8945 & 0.6412 & 0.8773 & 0.8659 & -- & 0.1100 & 0.4424 \\
+ClinicalMLP + W5 cGAN & W5 generative balancing & 0.8975 & 0.6441 & 0.8298 & 0.7646 & 0.8784 & 0.8654 & -- & 0.0117 & 0.4703 \\
+\textbf{ClinicalMLP, unweighted (champion)} & \textbf{W6 scratch} & 0.8761 & 0.6854 & 0.8434 & 0.7409 & 0.8783 & \textbf{0.8664} & $\mathbf{0.8657 \pm 0.0009}$ & \textbf{0.0083} & 0.4702 \\
+\midrule
+Champion: screening, $t = 0.305$ & Validation sens.\ $\ge 0.90$ & \textbf{0.9514} & 0.4802 & 0.7797 & \textbf{0.8363} & 0.8783 & 0.8664 & -- & 0.0083 & \textbf{0.5494} \\
+Champion: Youden, $t = 0.455$ & Max validation $J$ & 0.8971 & 0.6438 & 0.8297 & 0.7639 & 0.8783 & 0.8664 & -- & 0.0083 & 0.4900 \\
+Champion: confirmation, $t = 0.655$ & Validation spec.\ $\ge 0.90$ & 0.7775 & 0.8120 & 0.8889 & 0.6536 & 0.8783 & 0.8664 & -- & 0.0083 & 0.3908 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.74\textwidth,trim=6 8 6 6,clip]{fig2_clinical_evaluation_curves.png}
+\caption{Held-out evaluation ($N = 53,766$): (a) ROC curves for W1 baselines, frozen and fine-tuned W4 autoencoders with the random-initialization control, W2 \texttt{HybridDrugNet}, and the champion \texttt{ClinicalMLP}; (b) champion sensitivity, specificity, PPV, NPV, and calibration across thresholds; (c) decision curve against Treat-All and Treat-None.}
+\label{fig:clinical_curves}
+\end{figure*}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.74\textwidth,trim=6 8 6 6,clip]{fig3_interpretability_fairness_ablation.png}
+\caption{Interpretability and audit diagnostics: (a) top-12 global Integrated Gradients attributions of the champion on 1,000 de-duplicated test reviews; (b) sensitivity, specificity, and ROC-AUC across major conditions and rare conditions ($<50$ reviews); (c) \texttt{adverse\_risk} sensitivity and specificity across balancing strategies.}
+\label{fig:interp_fairness}
+\end{figure*}
+
+Table~\ref{tab:master_results} and Figure~\ref{fig:clinical_curves} summarize the primary endpoint. Removing duplicated reviews lowers ROC-AUC by 0.0055 to 0.0183 for every text-based model, most for gradient boosting, which can memorize near-identical vectors, while the text-free bias baseline is unaffected (0.6942); the chronological validation split is almost free of such overlap, and the champion's validation AUC (0.8632) agrees with its de-duplicated test AUC. For context, the same families reached 0.7604 (W1 logistic) and 0.7942 (W2 \texttt{HybridNeuMF}) ROC-AUC on MovieLens and 0.6767 NDCG@10 for the W3 policy. Strategy A fails: the frozen MovieLens autoencoder reaches 0.7311 ROC-AUC with a net benefit of 0.3090, below Treat-All (0.3183), and the frozen $\beta$-VAE drops to 0.6531. Strategy B appears to recover (0.8672), but the random-initialization control trained with the identical schedule matches it (0.8686; de-duplicated $0.8572 \pm 0.0003$ versus $0.8569 \pm 0.0001$ over three seeds). The MovieLens encoder only helps while frozen (validation AUC 0.6983 versus 0.6293 for random weights after warm-up), and once unfrozen at epoch 5 all three encoders converge within 0.0012 (0.8531, 0.8527, 0.8519). The improvement therefore comes from end-to-end training of the architecture, not from the movie-domain weights. \texttt{HybridDrugNet} shows the same negative result: the transferred backbone ($0.8507 \pm 0.0011$) does not beat scratch training under the same schedule ($0.8513 \pm 0.0003$).
+
+The champion, selected by validation AUC, is the unweighted \texttt{ClinicalMLP} trained from scratch: 0.8783 ROC-AUC (95\% CI $[0.8754, 0.8813]$), 0.8664 de-duplicated ($[0.8615, 0.8710]$, three-seed mean $0.8657 \pm 0.0009$), ECE 0.0083, Brier score 0.1316, and net benefit 0.4702 at $t = 0.5$. Its cost-sensitive (0.8773) and cGAN-balanced (0.8784) variants differ from it by at most 0.0010, the size of its seed spread, so loss weighting moves the operating point without changing discrimination. Validation-tuned thresholds adapt it without retraining: $t = 0.305$ yields 0.9514 sensitivity and 0.8363 NPV (de-duplicated 0.9433 and 0.8145), and $t = 0.655$ yields 0.8120 specificity and 0.8889 PPV. Gr\"a\ss er et al.\ evaluated a three-class task on the same random official split, so their scores are not directly comparable, and the duplication documented here suggests that official-split scores on this corpus are optimistic.
+
+\begin{table}[!t]
+\centering
+\caption{Feature Ablations on \texttt{positive\_outcome} (Unweighted \texttt{ClinicalMLP}) and \texttt{adverse\_risk} Balancing (Rating $\le 3$, 22.02\% Test Prevalence). AUC-D Is the De-Duplicated ROC-AUC.}
+\label{tab:ablation_adverse}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lcccccc}
+\toprule
+\textbf{Experiment} & \textbf{Sens.} & \textbf{Spec.} & \textbf{PPV} & \textbf{AUC} & \textbf{AUC-D} & \textbf{ECE} \\
+\midrule
+\multicolumn{7}{l}{\textit{Part A: positive outcome, feature ablations}} \\
+Full pipeline (reference) & 0.8761 & 0.6854 & 0.8434 & \textbf{0.8783} & \textbf{0.8664} & 0.0083 \\
+Without \texttt{usefulCount} & 0.8849 & 0.6523 & 0.8311 & 0.8679 & 0.8574 & 0.0067 \\
+Without drug/condition priors & 0.8681 & 0.6754 & 0.8380 & 0.8696 & 0.8552 & 0.0134 \\
+Raw text, with priors & 0.8706 & 0.6685 & 0.8355 & 0.8686 & 0.8566 & 0.0115 \\
+Raw text, without priors & 0.8617 & 0.6546 & 0.8283 & 0.8584 & 0.8435 & 0.0140 \\
+\midrule
+\multicolumn{7}{l}{\textit{Part B: adverse risk, class balancing}} \\
+Unweighted \texttt{ClinicalMLP} & 0.5703 & 0.9238 & 0.6789 & 0.8840 & 0.8764 & 0.0132 \\
+Cost-sensitive (\texttt{pos\_weight}) & \textbf{0.8584} & 0.7407 & 0.4831 & 0.8840 & \textbf{0.8765} & 0.1792 \\
+Oversampling + jitter & 0.8490 & 0.7422 & 0.4818 & 0.8796 & 0.8737 & 0.1810 \\
+W5 minority WGAN-GP & 0.5209 & 0.9252 & 0.6629 & 0.8707 & 0.8607 & 0.0100 \\
+W5 conditional GAN & 0.5096 & \textbf{0.9414} & \textbf{0.7106} & \textbf{0.8843} & 0.8759 & \textbf{0.0064} \\
+W2 HybridDrugNet, transferred & 0.8028 & 0.7666 & 0.4926 & 0.8644 & 0.8594 & 0.1666 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+Table~\ref{tab:ablation_adverse} isolates each clinical component on the de-duplicated subset. Removing helpfulness votes costs 0.0090 ROC-AUC ($0.8576 \pm 0.0008$ over three seeds), removing the shrunk priors costs 0.0112, and replacing the negation-preserving bigram text with raw unigrams costs 0.0098, while removing both text cleaning and priors costs 0.0229. On \texttt{adverse\_risk} the unweighted model ranks well (0.8840) but misses 43\% of severe reports at $t = 0.5$; cost-sensitive loss raises sensitivity to 0.8584 with 0.9488 NPV, and jitter oversampling performs similarly (0.8490). The Workshop 5 generators add 83,100 synthetic minority vectors yet lower sensitivity (0.5209 for WGAN-GP and 0.5096 for cGAN). A classifier two-sample test separates synthetic from real minority vectors with ROC-AUC 1.0000 for the cGAN and 0.9997 for the WGAN-GP, and the cGAN-augmented model assigns a mean probability of 0.9995 to synthetic vectors but 0.5009 to real adverse test reviews. The model therefore learns to recognize synthetic vectors as a separate cluster instead of shifting its boundary for real patients, so the low cGAN calibration error (0.0064) does not indicate better minority modeling, and generative balancing does not transfer to this task.
+
+\subsection{Clinical Relevance, Interpretability, and Regulatory Deployment Assessment}
+The intended use is an asynchronous triage layer for patient-reported medication diaries submitted two to four weeks after a prescription, not an automated prescribing tool. Clinical pharmacists would use the screening threshold ($t = 0.305$, sensitivity 0.9514, NPV 0.8363) or the cost-sensitive adverse detector (sensitivity 0.8584, NPV 0.9488) to prioritize phone outreach for likely non-responders and severe intolerance, while specialty clinics auditing adherence would apply the confirmation threshold ($t = 0.655$, specificity 0.8120, PPV 0.8889) to limit alert fatigue. Because helpfulness votes accumulate after a review is posted and are absent at intake, the deployable model is the variant without \texttt{usefulCount}, which retains 0.8574 de-duplicated ROC-AUC.
+
+Integrated Gradients computed on the champion itself (Figure~\ref{fig:interp_fairness}(a), completeness residual 0.000067) ranks \texttt{useful\_count\_log} first (mean absolute logit attribution 0.5653), followed by the narrative axes \texttt{review\_svd\_02} (0.4904) and \texttt{review\_svd\_25} (0.3981), with the drug prior (0.3058), word count (0.2878), and review year (0.2573) also among the top eight, which confirms that a post-hoc engagement signal drives part of the full model. A qualitative audit of 15 de-duplicated test cases finds clinically coherent token evidence in most of them. Case \#0 (\emph{Mirtazapine}, depression, rating 10, $\hat{p} = 0.9970$) is driven by \texttt{saved} ($+0.9753$) and \texttt{life} ($+0.9388$), case \#1986 (\emph{Doxycycline}, acne, $\hat{p} = 0.9972$) by \texttt{highly recommend} ($+0.8789$), and case \#1643 (\emph{Dilantin}, seizures, rating 4, $\hat{p} = 0.4259$) by \texttt{allergic} ($-0.5919$) and \texttt{hives} ($-0.3134$), consistent with known phenytoin hypersensitivity. The audit also exposes an unreliable explanation: in case \#1318 (\emph{Hydrocodone}, pain, rating 10) the words \texttt{work} ($-0.7969$) and \texttt{help} ($-0.7430$) push the prediction down although the patient praises the drug, plausibly because these words often co-occur with negations such as \texttt{did not work} in the training text that shaped the linear SVD axes. No domain expert was available, so these judgments remain the authors' own.
+
+Five held-out failures illustrate concrete hazards. Case \#18 (\emph{Klonopin}, bipolar disorder, rating 6, $\hat{p} = 0.9507$) is an efficacy-tolerance dissociation where \texttt{helps} ($+0.4368$) outweighs \texttt{severe} ($-0.4836$) in a review describing loss of efficacy, which could prolong an ineffective regimen unless a pharmacist confirms the trajectory. Case \#276 (oral contraceptive, rating 9, $\hat{p} = 0.0183$) describes constant nausea and severe anxiety (\texttt{horrible} $-0.2909$) despite a high rating, a noisy label that a reviewer would catch from the highlighted text. Case \#291 (\emph{Bisacodyl}, rating 10, $\hat{p} = 0.0810$) is a thirteen-word report whose negation is misread, which motivates flagging reviews under 18 words as insufficient evidence. Case \#1186 (\emph{Prazosin} for nightmares, a rare indication, rating 8, $\hat{p} = 0.2925$) is penalized for \texttt{stop taking} ($-0.2044$) in a report of partial response, so low-support conditions need specialist review. Case \#866 (\emph{Escitalopram}, rating 6, $\hat{p} = 0.9141$) is pushed upward by helpfulness votes ($+0.7638$), the post-hoc shortcut removed in the deployable variant; in all five cases the calibrated probability and the token highlights let a clinician detect the error.
+
+Subgroup auditing (Figure~\ref{fig:interp_fairness}(b)) reveals hidden stratification. ROC-AUC ranges from 0.8425 for the 4,853 rare-condition reviews to 0.8906 for bipolar disorder, specificity varies from 0.4710 for weight loss (prevalence 0.7925) to 0.8094 for birth control (prevalence 0.5144), and the sensitivity gap reaches 0.1705, with birth control lowest at 0.7951. Recall also drifts by 12.02 percentage points between reviews up to 2014 (0.9345) and 2015--2017 (0.8143). The corpus records no age, sex, race, or site, so demographic fairness cannot be assessed, and deployment would require linked electronic health records, condition-stratified thresholds, and a mandatory low-support warning below 50 training reviews.
+
+An explainable aid that shows calibrated risk, the original text, and token attributions so that a licensed clinician makes the decision can qualify as non-device clinical decision support under Section 3060 of the 21st Century Cures Act, whereas autonomous prioritization would be Class II Software as a Medical Device requiring a 510(k) submission, Good Machine Learning Practice, prospective validation, and a Predetermined Change Control Plan for threshold recalibration. Privacy requires HIPAA Safe Harbor de-identification and, in Colombia, informed consent under Statutory Law 1581 of 2012. Operationally, the pipeline must de-duplicate incoming reviews, monitor the Population Stability Index and ECE quarterly with retraining triggered above 0.05 ECE, log every clinician override with its rationale, and train pharmacists to read token highlights and recognize the five failure patterns above.
+
+\section{Conclusions}
+This six-workshop study adapted movie-domain models to 215,063 patient drug reviews and audited what actually transfers. Frozen MovieLens encoders fail (0.7311 and 0.6531 ROC-AUC), fine-tuned encoders and the W2 backbone match but never exceed identically trained random-initialization controls, and Workshop 5 generators produce synthetic vectors that a classifier separates perfectly, so the useful carry-over is the architectures and training procedures rather than the learned weights. A from-scratch \texttt{ClinicalMLP} with negation-preserving text and out-of-fold priors reaches 0.8664 de-duplicated ROC-AUC with 0.0083 ECE, and cost-sensitive training detects 0.8584 of severe adverse reports.
+
+Future work should replace linear SVD compression with biomedical transformers to resolve negation and longitudinal tolerance, remove post-hoc helpfulness votes from prospective intake, enforce text-level de-duplication in every benchmark built on this corpus, and validate condition-stratified calibration on multi-site electronic health records with demographic, dosing, and polypharmacy data.
+
+\def\IEEEbibitemsep{0pt plus 0.5pt}
+\bibliographystyle{IEEEtran}
+\bibliography{bibliography}
+
+\end{document}

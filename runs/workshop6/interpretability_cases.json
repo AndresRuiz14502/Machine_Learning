@@ -1,0 +1,1258 @@
+{
+  "global_feature_importance": [
+    {
+      "feature": "useful_count_log",
+      "mean_abs_attribution": 0.56529
+    },
+    {
+      "feature": "review_svd_02",
+      "mean_abs_attribution": 0.49038
+    },
+    {
+      "feature": "review_svd_25",
+      "mean_abs_attribution": 0.39807
+    },
+    {
+      "feature": "review_svd_06",
+      "mean_abs_attribution": 0.31596
+    },
+    {
+      "feature": "review_svd_12",
+      "mean_abs_attribution": 0.31183
+    },
+    {
+      "feature": "drug_prior_shrunk",
+      "mean_abs_attribution": 0.30581
+    },
+    {
+      "feature": "review_word_count_log",
+      "mean_abs_attribution": 0.28777
+    },
+    {
+      "feature": "year_normalized",
+      "mean_abs_attribution": 0.25734
+    },
+    {
+      "feature": "condition_support_log",
+      "mean_abs_attribution": 0.24591
+    },
+    {
+      "feature": "review_svd_09",
+      "mean_abs_attribution": 0.243
+    },
+    {
+      "feature": "review_svd_27",
+      "mean_abs_attribution": 0.23368
+    },
+    {
+      "feature": "review_svd_16",
+      "mean_abs_attribution": 0.22604
+    },
+    {
+      "feature": "review_svd_36",
+      "mean_abs_attribution": 0.21388
+    },
+    {
+      "feature": "review_svd_13",
+      "mean_abs_attribution": 0.21328
+    },
+    {
+      "feature": "review_svd_24",
+      "mean_abs_attribution": 0.19721
+    },
+    {
+      "feature": "review_svd_40",
+      "mean_abs_attribution": 0.18746
+    }
+  ],
+  "qualitative_cases": [
+    {
+      "sample_index": 0,
+      "drugName": "Mirtazapine",
+      "condition": "Depression",
+      "rating": 10.0,
+      "y_true": 1,
+      "y_prob": 0.997,
+      "y_pred": 1,
+      "review_snippet": "I've tried a few antidepressants over the years (citalopram, fluoxetine, amitriptyline), but none of those helped with my depression, insomnia & anxiety. My doctor suggested and changed me onto 45mg mirtazapine and this medicine has saved m",
+      "top_feature_attributions": [
+        {
+          "feature": "review_svd_16",
+          "attribution": 1.1498
+        },
+        {
+          "feature": "review_svd_03",
+          "attribution": 1.0931
+        },
+        {
+          "feature": "review_svd_04",
+          "attribution": 0.8403
+        },
+        {
+          "feature": "review_svd_28",
+          "attribution": 0.6373
+        },
+        {
+          "feature": "review_svd_32",
+          "attribution": -0.5652
+        }
+      ],
+      "top_clinical_tokens": [
+        {
+          "token": "saved",
+          "saliency": 0.9753
+        },
+        {
+          "token": "life",
+          "saliency": 0.9388
+        },
+        {
+          "token": "saved life",
+          "saliency": 0.5792
+        },
+        {
+          "token": "no effects",
+          "saliency": 0.4345
+        },
+        {
+          "token": "changed",
+          "saliency": 0.4262
+        },
+        {
+          "token": "medicine",
+          "saliency": 0.4081
+        }
+      ],
+      "test_row_index": 0
+    },
+    {
+      "sample_index": 66,
+      "drugName": "Miconazole",
+      "condition": "Vaginal Yeast Infection",
+      "rating": 3.0,
+      "y_true": 0,
+      "y_prob": 0.1428,
+      "y_pred": 0,
+      "review_snippet": "I wish I read the earlier reviews to prepare myself. Oh my goodness this itches quite a bit, is that seriously wrong? Cause I know hydrogen peroxide itches and burns when it's cleaning a cut maybe that's the same thing.... I havent tried th",
+      "top_feature_attributions": [
+        {
+          "feature": "drug_prior_shrunk",
+          "attribution": -1.0557
+        },
+        {
+          "feature": "year_normalized",
+          "attribution": -0.4654
+        },
+        {
+          "feature": "useful_count_log",
+          "attribution": -0.454
+        },
+        {
+          "feature": "review_svd_36",
+          "attribution": -0.4347
+        },
+        {
+          "feature": "review_svd_40",
+          "attribution": 0.2359
+        }
+      ],
+      "top_clinical_tokens": [
+        {
+          "token": "night",
+          "saliency": -0.2695
+        },
+        {
+          "token": "not",
+          "saliency": -0.2646
+        },
+        {
+          "token": "bit",
+          "saliency": 0.264
+        },
+        {
+          "token": "itching",
+          "saliency": -0.2157
+        },
+        {
+          "token": "reviews",
+          "saliency": 0.1969
+        },
+        {
+          "token": "cream",
+          "saliency": -0.1228
+        }
+      ],
+      "test_row_index": 161
+    },
+    {
+      "sample_index": 132,
+      "drugName": "Etonogestrel",
+      "condition": "Birth Control",
+      "rating": 10.0,
+      "y_true": 1,
+      "y_prob": 0.7325,
+      "y_pred": 1,
+      "review_snippet": "Very positive experience. I had previously used depo shots, so I knew going in that I would not have any harsh side effects. No headaches, spotting, weight gain or anything of that nature. Just a tiny dot scar where they inserted it. The en",
+      "top_feature_attributions": [
+        {
+          "feature": "review_svd_25",
+          "attribution": 0.9319
+        },
+        {
+          "feature": "useful_count_log",
+          "attribution": -0.7636
+        },
+        {
+          "feature": "review_svd_05",
+          "attribution": 0.6785
+        },
+        {
+          "feature": "cond_Birth Control",
+          "attribution": 0.5323
+        },
+        {
+          "feature": "review_svd_24",
+          "attribution": -0.5014
+        }
+      ],
+      "top_clinical_tokens": [
+        {
+          "token": "used",
+          "saliency": 0.5231
+        },
+        {
+          "token": "went",
+          "saliency": -0.5057
+        },
+        {
+          "token": "no",
+          "saliency": 0.4806
+        },
+        {
+          "token": "going",
+          "saliency": -0.4375
+        },
+        {
+          "token": "effects",
+          "saliency": 0.3872
+        },
+        {
+          "token": "headaches",
+          "saliency": -0.3509
+        }
+      ],
+      "test_row_index": 315
+    },
+    {
+      "sample_index": 198,
+      "drugName": "Tramadol",
+      "condition": "Depression",
+      "rating": 10.0,
+      "y_true": 1,
+      "y_prob": 0.9953,
+      "y_pred": 1,
+      "review_snippet": "I think there is a reason the government has made Tramadol a category C drug...they want people in society to take it but everybody in society just wants to get high. Tramadol is the best DEPRESSION, ANXIETY, MILD PAIN MEDICINE EVER. This a",
+      "top_feature_attributions": [
+        {
+          "feature": "useful_count_log",
+          "attribution": 2.7042
+        },
+        {
+          "feature": "cond_Depression",
+          "attribution": 0.6077
+        },
+        {
+          "feature": "review_svd_03",
+          "attribution": 0.5871
+        },
+        {
+          "feature": "review_svd_41",
+          "attribution": 0.5682
+        },
+        {
+          "feature": "review_svd_36",
+          "attribution": -0.4286
+        }
+      ],
+      "top_clinical_tokens": [
+        {
+          "token": "best",
+          "saliency": 1.2128
+        },
+        {
+          "token": "drug",
+          "saliency": -0.4923
+        },
+        {
+          "token": "anxiety",
+          "saliency": 0.3296
+        },
+        {
+          "token": "want",
+          "saliency": -0.2807
+        },
+        {
+          "token": "medicine",
+          "saliency": 0.273
+        },
+        {
+          "token": "don",
+          "saliency": -0.257
+        }
+      ],
+      "test_row_index": 455
+    },
+    {
+      "sample_index": 264,
+      "drugName": "Metronidazole",
+      "condition": "Bacterial Vaginitis",
+      "rating": 8.0,
+      "y_true": 1,
+      "y_prob": 0.6662,
+      "y_pred": 1,
+      "review_snippet": "Within a few days the smell and itching went away. Only problem is yesterday was my last day taking the pills for the infection and it still feels weird down there. Just a little uncomfortable. I hope it goes away!! Anyone else have this pr",
+      "top_feature_attributions": [
+        {
+          "feature": "review_svd_47",
+          "attribution": 0.6443
+        },
+        {
+          "feature": "review_svd_02",
+          "attribution": -0.6067
+        },
+        {
+          "feature": "review_svd_36",
+          "attribution": -0.5902
+        },
+        {
+          "feature": "review_svd_25",
+          "attribution": 0.5369
+        },
+        {
+          "feature": "review_svd_32",
+          "attribution": -0.321
+        }
+      ],
+      "top_clinical_tokens": [
+        {
+          "token": "little",
+          "saliency": 0.2457
+        },
+        {
+          "token": "away",
+          "saliency": 0.2376
+        },
+        {
+          "token": "just",
+          "saliency": -0.2066
+        },
+        {
+          "token": "infection",
+          "saliency": 0.1591
+        },
+        {
+          "token": "few",
+          "saliency": 0.1539
+        },
+        {
+          "token": "days",
+          "saliency": -0.1441
+        }
+      ],
+      "test_row_index": 644
+    },
+    {
+      "sample_index": 330,
+      "drugName": "Paxil",
+      "condition": "Anxiety",
+      "rating": 9.0,
+      "y_true": 1,
+      "y_prob": 0.9147,
+      "y_pred": 1,
+      "review_snippet": "This medication has worked for me for over five years. I started taking it for anxiety but it has also helped me with my extreme shyness. It throws a wet blanket over your emotions. It does reduce both the highs and lows and evens out your ",
+      "top_feature_attributions": [
+        {
+          "feature": "useful_count_log",
+          "attribution": 1.3361
+        },
+        {
+          "feature": "review_svd_25",
+          "attribution": 1.0227
+        },
+        {
+          "feature": "review_svd_03",
+          "attribution": 0.6512
+        },
+        {
+          "feature": "review_svd_21",
+          "attribution": -0.6063
+        },
+        {
+          "feature": "review_svd_33",
+          "attribution": 0.4076
+        }
+      ],
+      "top_clinical_tokens": [
+        {
+          "token": "over",
+          "saliency": 0.4455
+        },
+        {
+          "token": "anxiety",
+          "saliency": 0.3435
+        },
+        {
+          "token": "started",
+          "saliency": -0.3305
+        },
+        {
+          "token": "helped",
+          "saliency": 0.2834
+        },
+        {
+          "token": "medication",
+          "saliency": -0.2399
+        },
+        {
+          "token": "does",
+          "saliency": 0.2166
+        }
+      ],
+      "test_row_index": 813
+    },
+    {
+      "sample_index": 396,
+      "drugName": "Copaxone",
+      "condition": "Multiple Sclerosis",
+      "rating": 9.0,
+      "y_true": 1,
+      "y_prob": 0.5192,
+      "y_pred": 1,
+      "review_snippet": "I started Copaxone a couple of months after being diagnosed. At the time of diagnosis I was just getting over a relapse that included numbness on my left side and a phantom turtle-neck feeling. I haven't had any symptoms since then and that",
+      "top_feature_attributions": [
+        {
+          "feature": "review_svd_25",
+          "attribution": -0.6215
+        },
+        {
+          "feature": "review_svd_02",
+          "attribution": -0.5086
+        },
+        {
+          "feature": "review_svd_09",
+          "attribution": 0.4781
+        },
+        {
+          "feature": "review_svd_27",
+          "attribution": -0.4405
+        },
+        {
+          "feature": "review_svd_21",
+          "attribution": -0.3205
+        }
+      ],
+      "top_clinical_tokens": [
+        {
+          "token": "symptoms",
+          "saliency": -0.3766
+        },
+        {
+          "token": "time",
+          "saliency": -0.2693
+        },
+        {
+          "token": "months",
+          "saliency": -0.2433
+        },
+        {
+          "token": "far",
+          "saliency": 0.2395
+        },
+        {
+          "token": "getting",
+          "saliency": -0.233
+        },
+        {
+          "token": "feeling",
+          "saliency": -0.1316
+        }
+      ],
+      "test_row_index": 979
+    },
+    {
+      "sample_index": 462,
+      "drugName": "Viagra",
+      "condition": "Erectile Dysfunction",
+      "rating": 6.0,
+      "y_true": 0,
+      "y_prob": 0.3934,
+      "y_pred": 0,
+      "review_snippet": "Not bad.",
+      "top_feature_attributions": [
+        {
+          "feature": "review_word_count_log",
+          "attribution": -1.0081
+        },
+        {
+          "feature": "review_svd_27",
+          "attribution": 1.0078
+        },
+        {
+          "feature": "review_svd_34",
+          "attribution": 0.8519
+        },
+        {
+          "feature": "review_svd_09",
+          "attribution": -0.8159
+        },
+        {
+          "feature": "review_svd_46",
+          "attribution": 0.6845
+        }
+      ],
+      "top_clinical_tokens": [
+        {
+          "token": "not bad",
+          "saliency": 0.5003
+        },
+        {
+          "token": "bad",
+          "saliency": -0.2616
+        },
+        {
+          "token": "not",
+          "saliency": -0.1185
+        }
+      ],
+      "test_row_index": 1138
+    },
+    {
+      "sample_index": 528,
+      "drugName": "Acetaminophen / Hydrocodone",
+      "condition": "Pain",
+      "rating": 10.0,
+      "y_true": 1,
+      "y_prob": 0.5583,
+      "y_pred": 1,
+      "review_snippet": "I take these every 6 hours for my ankle and they really work and help out with pain. Make sure you take stool softner though.",
+      "top_feature_attributions": [
+        {
+          "feature": "review_svd_06",
+          "attribution": -0.7007
+        },
+        {
+          "feature": "drug_prior_shrunk",
+          "attribution": 0.5337
+        },
+        {
+          "feature": "year_normalized",
+          "attribution": 0.5286
+        },
+        {
+          "feature": "review_word_count_log",
+          "attribution": -0.4701
+        },
+        {
+          "feature": "review_svd_09",
+          "attribution": -0.4543
+        }
+      ],
+      "top_clinical_tokens": [
+        {
+          "token": "work",
+          "saliency": -0.7969
+        },
+        {
+          "token": "help",
+          "saliency": -0.743
+        },
+        {
+          "token": "really",
+          "saliency": 0.2463
+        },
+        {
+          "token": "help pain",
+          "saliency": -0.2279
+        },
+        {
+          "token": "make sure",
+          "saliency": 0.0825
+        },
+        {
+          "token": "sure",
+          "saliency": 0.0822
+        }
+      ],
+      "test_row_index": 1318
+    },
+    {
+      "sample_index": 594,
+      "drugName": "Mirtazapine",
+      "condition": "Post Traumatic Stress Disorde",
+      "rating": 1.0,
+      "y_true": 0,
+      "y_prob": 0.172,
+      "y_pred": 0,
+      "review_snippet": "Instant side effects, all extreme. Lightheadedness,dry mouth; to the point it made not just my inner mouth dry, but my throat. Irritable isn't even the correct word. I was extremely angry, mad, and hostile for reason. That I can't even expl",
+      "top_feature_attributions": [
+        {
+          "feature": "review_svd_25",
+          "attribution": -1.0462
+        },
+        {
+          "feature": "year_normalized",
+          "attribution": -0.7267
+        },
+        {
+          "feature": "review_word_count_log",
+          "attribution": 0.543
+        },
+        {
+          "feature": "review_svd_02",
+          "attribution": -0.4835
+        },
+        {
+          "feature": "review_svd_09",
+          "attribution": -0.4271
+        }
+      ],
+      "top_clinical_tokens": [
+        {
+          "token": "not",
+          "saliency": -0.3466
+        },
+        {
+          "token": "horrible",
+          "saliency": -0.3158
+        },
+        {
+          "token": "off",
+          "saliency": -0.2155
+        },
+        {
+          "token": "mouth",
+          "saliency": 0.1818
+        },
+        {
+          "token": "dry",
+          "saliency": 0.177
+        },
+        {
+          "token": "thought",
+          "saliency": -0.1634
+        }
+      ],
+      "test_row_index": 1485
+    },
+    {
+      "sample_index": 660,
+      "drugName": "Dilantin",
+      "condition": "Seizures",
+      "rating": 4.0,
+      "y_true": 0,
+      "y_prob": 0.4259,
+      "y_pred": 0,
+      "review_snippet": "I think I might be allergic to this medicine as I had the hives in the evening from my scalp down. ",
+      "top_feature_attributions": [
+        {
+          "feature": "review_svd_16",
+          "attribution": 1.0385
+        },
+        {
+          "feature": "review_svd_18",
+          "attribution": -0.9334
+        },
+        {
+          "feature": "review_svd_25",
+          "attribution": -0.6399
+        },
+        {
+          "feature": "review_svd_27",
+          "attribution": -0.5633
+        },
+        {
+          "feature": "review_word_count_log",
+          "attribution": -0.4278
+        }
+      ],
+      "top_clinical_tokens": [
+        {
+          "token": "medicine",
+          "saliency": -0.7935
+        },
+        {
+          "token": "allergic",
+          "saliency": -0.5919
+        },
+        {
+          "token": "hives",
+          "saliency": -0.3134
+        },
+        {
+          "token": "evening",
+          "saliency": 0.0328
+        },
+        {
+          "token": "scalp",
+          "saliency": 0.0306
+        },
+        {
+          "token": "think",
+          "saliency": -0.0208
+        }
+      ],
+      "test_row_index": 1643
+    },
+    {
+      "sample_index": 726,
+      "drugName": "Sucralfate",
+      "condition": "Duodenal Ulce",
+      "rating": 9.0,
+      "y_true": 1,
+      "y_prob": 0.9387,
+      "y_pred": 1,
+      "review_snippet": "Very effective for duodenal ulcer flare up. My only criticism is that they dissolve in your mouth before you can swallow any water to wash then down, and I have almost choked on them, which is very scary. The company needs to provide a thic",
+      "top_feature_attributions": [
+        {
+          "feature": "condition_support_log",
+          "attribution": 0.6488
+        },
+        {
+          "feature": "review_svd_18",
+          "attribution": 0.4978
+        },
+        {
+          "feature": "review_svd_16",
+          "attribution": 0.4638
+        },
+        {
+          "feature": "condition_prior_shrunk",
+          "attribution": 0.4302
+        },
+        {
+          "feature": "review_word_count_log",
+          "attribution": 0.3863
+        }
+      ],
+      "top_clinical_tokens": [
+        {
+          "token": "water",
+          "saliency": 0.2925
+        },
+        {
+          "token": "only",
+          "saliency": 0.1746
+        },
+        {
+          "token": "really",
+          "saliency": 0.1731
+        },
+        {
+          "token": "before",
+          "saliency": 0.1472
+        },
+        {
+          "token": "just",
+          "saliency": -0.0949
+        },
+        {
+          "token": "think",
+          "saliency": -0.0937
+        }
+      ],
+      "test_row_index": 1815
+    },
+    {
+      "sample_index": 792,
+      "drugName": "Doxycycline",
+      "condition": "Acne",
+      "rating": 9.0,
+      "y_true": 1,
+      "y_prob": 0.9972,
+      "y_pred": 1,
+      "review_snippet": "Earlier this year I broke out terribly with trying every remedy known to man. Then I started taking doxycycline 100mg 1-2 times per day (please take with food or after eating). Within days I saw a difference...my acne started to dry up. In ",
+      "top_feature_attributions": [
+        {
+          "feature": "review_svd_06",
+          "attribution": 1.6563
+        },
+        {
+          "feature": "review_svd_25",
+          "attribution": 1.1563
+        },
+        {
+          "feature": "useful_count_log",
+          "attribution": 0.9199
+        },
+        {
+          "feature": "review_svd_02",
+          "attribution": -0.6448
+        },
+        {
+          "feature": "review_svd_15",
+          "attribution": 0.6018
+        }
+      ],
+      "top_clinical_tokens": [
+        {
+          "token": "recommend",
+          "saliency": 0.9754
+        },
+        {
+          "token": "highly",
+          "saliency": 0.8813
+        },
+        {
+          "token": "highly recommend",
+          "saliency": 0.8789
+        },
+        {
+          "token": "saved",
+          "saliency": 0.7922
+        },
+        {
+          "token": "acne",
+          "saliency": 0.4111
+        },
+        {
+          "token": "days",
+          "saliency": -0.3873
+        }
+      ],
+      "test_row_index": 1986
+    },
+    {
+      "sample_index": 858,
+      "drugName": "Buprenorphine / Naloxone",
+      "condition": "Opiate Dependence",
+      "rating": 10.0,
+      "y_true": 1,
+      "y_prob": 0.9982,
+      "y_pred": 1,
+      "review_snippet": "My experience. Man I've used heroin since I was 16 years old. Finally found suboxone 7 years ago. Started at three 8 mg strips a day. I still used here and there. Two years ago I was put on zubsolv having weaned myself a lil over the years ",
+      "top_feature_attributions": [
+        {
+          "feature": "review_svd_06",
+          "attribution": 1.2009
+        },
+        {
+          "feature": "condition_prior_shrunk",
+          "attribution": 1.0366
+        },
+        {
+          "feature": "useful_count_log",
+          "attribution": 0.8861
+        },
+        {
+          "feature": "review_svd_12",
+          "attribution": 0.8693
+        },
+        {
+          "feature": "review_svd_13",
+          "attribution": 0.5592
+        }
+      ],
+      "top_clinical_tokens": [
+        {
+          "token": "life",
+          "saliency": 0.8866
+        },
+        {
+          "token": "no effects",
+          "saliency": 0.5612
+        },
+        {
+          "token": "saved",
+          "saliency": 0.5398
+        },
+        {
+          "token": "drug",
+          "saliency": -0.4233
+        },
+        {
+          "token": "day",
+          "saliency": 0.324
+        },
+        {
+          "token": "great",
+          "saliency": 0.2795
+        }
+      ],
+      "test_row_index": 2158
+    },
+    {
+      "sample_index": 924,
+      "drugName": "Bevacizumab",
+      "condition": "Glioblastoma Multi",
+      "rating": 10.0,
+      "y_true": 1,
+      "y_prob": 0.9714,
+      "y_pred": 1,
+      "review_snippet": "diagnosed with brain cancer four years ago at age 32, Surgery, Temodar and radiation worked for first couple years, then I got two more tumors, stopped Temodar and started Avastin. In just two months I've seen dramatic improvements with min",
+      "top_feature_attributions": [
+        {
+          "feature": "useful_count_log",
+          "attribution": 1.0742
+        },
+        {
+          "feature": "review_svd_25",
+          "attribution": -0.9833
+        },
+        {
+          "feature": "review_svd_06",
+          "attribution": 0.7652
+        },
+        {
+          "feature": "review_svd_40",
+          "attribution": 0.5126
+        },
+        {
+          "feature": "review_svd_21",
+          "attribution": -0.4819
+        }
+      ],
+      "top_clinical_tokens": [
+        {
+          "token": "recommend",
+          "saliency": 0.7053
+        },
+        {
+          "token": "highly recommend",
+          "saliency": 0.6268
+        },
+        {
+          "token": "highly",
+          "saliency": 0.6249
+        },
+        {
+          "token": "more",
+          "saliency": -0.2108
+        },
+        {
+          "token": "dose",
+          "saliency": -0.1902
+        },
+        {
+          "token": "stopped",
+          "saliency": -0.1877
+        }
+      ],
+      "test_row_index": 2359
+    }
+  ],
+  "structured_failure_modes": [
+    {
+      "sample_index": 6,
+      "drugName": "Klonopin",
+      "condition": "Bipolar Disorde",
+      "rating": 6.0,
+      "y_true": 0,
+      "y_prob": 0.9507,
+      "y_pred": 1,
+      "review_snippet": "This medication helped me sleep, but eventually it became ineffective as a sleep aid. It also helps me calm down when in severe stress, anxiety, or panic.",
+      "top_feature_attributions": [
+        {
+          "feature": "review_svd_25",
+          "attribution": 1.2218
+        },
+        {
+          "feature": "review_svd_03",
+          "attribution": 1.0375
+        },
+        {
+          "feature": "review_svd_06",
+          "attribution": -1.0053
+        },
+        {
+          "feature": "drug_prior_shrunk",
+          "attribution": 0.9754
+        },
+        {
+          "feature": "review_svd_12",
+          "attribution": -0.743
+        }
+      ],
+      "top_clinical_tokens": [
+        {
+          "token": "severe",
+          "saliency": -0.4836
+        },
+        {
+          "token": "helps",
+          "saliency": 0.4368
+        },
+        {
+          "token": "helped",
+          "saliency": 0.3802
+        },
+        {
+          "token": "panic",
+          "saliency": 0.2941
+        },
+        {
+          "token": "sleep",
+          "saliency": 0.1401
+        },
+        {
+          "token": "calm",
+          "saliency": 0.102
+        }
+      ],
+      "failure_category": "Efficacy-Toxicity Dissociation (False Positive)",
+      "matches_category_criterion": true,
+      "patient_harm_assessment": "High clinical risk: drug relieved primary symptoms in prose yet caused intolerable adverse effects (low patient rating); automated reliance could perpetuate an unsafe regimen.",
+      "clinician_detection_mechanism": "Clinician reviews token saliency alongside adverse-symptom phrases and verifies tolerability directly with the patient.",
+      "test_row_index": 18
+    },
+    {
+      "sample_index": 111,
+      "drugName": "Ethinyl Estradiol / Norgestimate",
+      "condition": "Birth Control",
+      "rating": 9.0,
+      "y_true": 1,
+      "y_prob": 0.0183,
+      "y_pred": 0,
+      "review_snippet": "This pill did horrible things to me. I felt nauseous constantly and experienced severe anxiety. So much so, that I could not leave the house without crying. I was depressed and gained 8 pounds. All of this in less than a few months. I final",
+      "top_feature_attributions": [
+        {
+          "feature": "review_svd_25",
+          "attribution": -0.9863
+        },
+        {
+          "feature": "review_svd_02",
+          "attribution": -0.704
+        },
+        {
+          "feature": "review_svd_12",
+          "attribution": -0.4853
+        },
+        {
+          "feature": "condition_support_log",
+          "attribution": -0.4804
+        },
+        {
+          "feature": "review_svd_09",
+          "attribution": -0.4216
+        }
+      ],
+      "top_clinical_tokens": [
+        {
+          "token": "few",
+          "saliency": 0.2925
+        },
+        {
+          "token": "horrible",
+          "saliency": -0.2909
+        },
+        {
+          "token": "anxiety",
+          "saliency": -0.2746
+        },
+        {
+          "token": "severe",
+          "saliency": -0.2718
+        },
+        {
+          "token": "felt",
+          "saliency": -0.2152
+        },
+        {
+          "token": "not",
+          "saliency": -0.1315
+        }
+      ],
+      "failure_category": "Contrastive Negation / Baseline History (False Negative)",
+      "matches_category_criterion": true,
+      "patient_harm_assessment": "Moderate clinical risk: narrative describes severe pre-treatment symptoms or prior failed drugs before stating improvement, misleading bag-of-ngrams polarity.",
+      "clinician_detection_mechanism": "Clinician inspects highlighted temporal/negated phrases in the review and confirms longitudinal symptom trajectory in the EHR.",
+      "test_row_index": 276
+    },
+    {
+      "sample_index": 118,
+      "drugName": "Bisacodyl",
+      "condition": "Constipation",
+      "rating": 10.0,
+      "y_true": 1,
+      "y_prob": 0.081,
+      "y_pred": 0,
+      "review_snippet": "Do not take this if pill but if you do take just one!",
+      "top_feature_attributions": [
+        {
+          "feature": "useful_count_log",
+          "attribution": -0.6316
+        },
+        {
+          "feature": "review_svd_09",
+          "attribution": -0.5925
+        },
+        {
+          "feature": "review_word_count_log",
+          "attribution": -0.5264
+        },
+        {
+          "feature": "drug_prior_shrunk",
+          "attribution": -0.4962
+        },
+        {
+          "feature": "year_normalized",
+          "attribution": -0.443
+        }
+      ],
+      "top_clinical_tokens": [
+        {
+          "token": "pill",
+          "saliency": -0.7011
+        },
+        {
+          "token": "just",
+          "saliency": 0.5071
+        },
+        {
+          "token": "not",
+          "saliency": -0.3981
+        },
+        {
+          "token": "not pill",
+          "saliency": -0.0473
+        },
+        {
+          "token": "pill just",
+          "saliency": -0.0218
+        }
+      ],
+      "failure_category": "Low-Context / Terse Patient Report",
+      "matches_category_criterion": true,
+      "patient_harm_assessment": "Moderate risk: brief reviews (<18 words) force over-reliance on population drug/condition priors rather than patient-specific evidence.",
+      "clinician_detection_mechanism": "Flag low-token predictions with elevated uncertainty and defer entirely to clinical consultation.",
+      "test_row_index": 291
+    },
+    {
+      "sample_index": 478,
+      "drugName": "Prazosin",
+      "condition": "Nightmares",
+      "rating": 8.0,
+      "y_true": 1,
+      "y_prob": 0.2925,
+      "y_pred": 0,
+      "review_snippet": "It worked OK the first couple of nights then terrible sweat soaked nightmares returned, but they go back and forth and I was instructed to stop taking it a week after I started and now my nightmares are on and off. I told my mother today th",
+      "top_feature_attributions": [
+        {
+          "feature": "condition_support_log",
+          "attribution": 0.8473
+        },
+        {
+          "feature": "review_svd_02",
+          "attribution": -0.6294
+        },
+        {
+          "feature": "review_svd_32",
+          "attribution": -0.3933
+        },
+        {
+          "feature": "review_svd_12",
+          "attribution": -0.3105
+        },
+        {
+          "feature": "review_svd_09",
+          "attribution": 0.2496
+        }
+      ],
+      "top_clinical_tokens": [
+        {
+          "token": "stop",
+          "saliency": -0.3072
+        },
+        {
+          "token": "terrible",
+          "saliency": -0.223
+        },
+        {
+          "token": "off",
+          "saliency": -0.2086
+        },
+        {
+          "token": "stop taking",
+          "saliency": -0.2044
+        },
+        {
+          "token": "told",
+          "saliency": -0.1989
+        },
+        {
+          "token": "worked",
+          "saliency": 0.127
+        }
+      ],
+      "failure_category": "Rare / Off-Label Condition Prior Shift",
+      "matches_category_criterion": true,
+      "patient_harm_assessment": "High subgroup equity risk: sparse condition support shifts shrunk priors toward global drug averages that may not hold for off-label indications.",
+      "clinician_detection_mechanism": "Display condition training support count in the decision interface and require specialist review when support < 50.",
+      "test_row_index": 1186
+    },
+    {
+      "sample_index": 351,
+      "drugName": "Escitalopram",
+      "condition": "Generalized Anxiety Disorde",
+      "rating": 6.0,
+      "y_true": 0,
+      "y_prob": 0.9141,
+      "y_pred": 1,
+      "review_snippet": "So to start, Im not affiliated with any med companies, nor is this some fake bs review. I was you, scanning reviews all night long, just two weeks ago. I have a HUGE personal phobia of medication, in dread of any adverse side effects... and",
+      "top_feature_attributions": [
+        {
+          "feature": "useful_count_log",
+          "attribution": 0.7638
+        },
+        {
+          "feature": "review_svd_02",
+          "attribution": -0.6512
+        },
+        {
+          "feature": "review_svd_03",
+          "attribution": 0.5558
+        },
+        {
+          "feature": "review_svd_25",
+          "attribution": -0.5093
+        },
+        {
+          "feature": "review_svd_36",
+          "attribution": -0.4168
+        }
+      ],
+      "top_clinical_tokens": [
+        {
+          "token": "life",
+          "saliency": 0.4654
+        },
+        {
+          "token": "not",
+          "saliency": -0.3497
+        },
+        {
+          "token": "anxiety",
+          "saliency": 0.2206
+        },
+        {
+          "token": "effects",
+          "saliency": 0.1597
+        },
+        {
+          "token": "years",
+          "saliency": 0.156
+        },
+        {
+          "token": "night",
+          "saliency": 0.1317
+        }
+      ],
+      "failure_category": "Borderline Satisfaction / Partial Response Ambiguity",
+      "matches_category_criterion": true,
+      "patient_harm_assessment": "Low-to-moderate risk: partial clinical responders near the binarization boundary exhibit inherently noisy decision margins.",
+      "clinician_detection_mechanism": "Use calibrated probabilities and operating-point intervals rather than hard binary labels near intermediate scores.",
+      "test_row_index": 866
+    }
+  ],
+  "ig_completeness_mae": 6.7e-05,
+  "explained_model": "W5_ClinicalMLP_Unweighted"
+}
