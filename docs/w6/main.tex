@@ -1,4 +1,4 @@
-\documentclass[conference]{IEEEtran}
+﻿\documentclass[conference]{IEEEtran}
 
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
@@ -101,14 +101,14 @@ Champion: confirmation, $t = 0.655$ & Validation spec.\ $\ge 0.90$ & 0.7775 & 0.
 
 \begin{figure*}[!t]
 \centering
-\includegraphics[width=0.74\textwidth,trim=6 8 6 6,clip]{fig2_clinical_evaluation_curves.png}
+\includegraphics[width=0.66\textwidth,trim=6 8 6 6,clip]{fig2_clinical_evaluation_curves.png}
 \caption{Held-out evaluation ($N = 53,766$): (a) ROC curves for W1 baselines, frozen and fine-tuned W4 autoencoders with the random-initialization control, W2 \texttt{HybridDrugNet}, and the champion \texttt{ClinicalMLP}; (b) champion sensitivity, specificity, PPV, NPV, and calibration across thresholds; (c) decision curve against Treat-All and Treat-None.}
 \label{fig:clinical_curves}
 \end{figure*}
 
 \begin{figure*}[!t]
 \centering
-\includegraphics[width=0.74\textwidth,trim=6 8 6 6,clip]{fig3_interpretability_fairness_ablation.png}
+\includegraphics[width=0.66\textwidth,trim=6 8 6 6,clip]{fig3_interpretability_fairness_ablation.png}
 \caption{Interpretability and audit diagnostics: (a) top-12 global Integrated Gradients attributions of the champion on 1,000 de-duplicated test reviews; (b) sensitivity, specificity, and ROC-AUC across major conditions and rare conditions ($<50$ reviews); (c) \texttt{adverse\_risk} sensitivity and specificity across balancing strategies.}
 \label{fig:interp_fairness}
 \end{figure*}
@@ -147,10 +147,39 @@ W2 HybridDrugNet, transferred & 0.8028 & 0.7666 & 0.4926 & 0.8644 & 0.8594 & 0.1
 
 Table~\ref{tab:ablation_adverse} isolates each clinical component on the de-duplicated subset. Removing helpfulness votes costs 0.0090 ROC-AUC ($0.8576 \pm 0.0008$ over three seeds), removing the shrunk priors costs 0.0112, and replacing the negation-preserving bigram text with raw unigrams costs 0.0098, while removing both text cleaning and priors costs 0.0229. On \texttt{adverse\_risk} the unweighted model ranks well (0.8840) but misses 43\% of severe reports at $t = 0.5$; cost-sensitive loss raises sensitivity to 0.8584 with 0.9488 NPV, and jitter oversampling performs similarly (0.8490). The Workshop 5 generators add 83,100 synthetic minority vectors yet lower sensitivity (0.5209 for WGAN-GP and 0.5096 for cGAN). A classifier two-sample test separates synthetic from real minority vectors with ROC-AUC 1.0000 for the cGAN and 0.9997 for the WGAN-GP, and the cGAN-augmented model assigns a mean probability of 0.9995 to synthetic vectors but 0.5009 to real adverse test reviews. The model therefore learns to recognize synthetic vectors as a separate cluster instead of shifting its boundary for real patients, so the low cGAN calibration error (0.0064) does not indicate better minority modeling, and generative balancing does not transfer to this task.
 
+\begin{table*}[!t]
+\centering
+\caption{Qualitative Explanation Audit of 15 De-Duplicated Test Reviews: Input Excerpt, Champion Output $\hat{p}$ (Positive Outcome), and Top Gradient-Times-TF-IDF Token Attributions (Logit Units). Audit: C = Clinically Coherent, P = Partially Coherent, U = Unreliable.}
+\label{tab:cases}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{rllcclc}
+\toprule
+\textbf{Case} & \textbf{Drug (Condition)} & \textbf{Review Excerpt (Input)} & \textbf{Rating} & $\hat{p}$ & \textbf{Top Token Attributions (Explanation)} & \textbf{Audit} \\
+\midrule
+0 & Mirtazapine (Depression) & ``I've tried a few antidepressants over the years'' & 10 & 0.9970 & saved $+0.98$, life $+0.94$, saved life $+0.58$ & C \\
+161 & Miconazole (Vaginal Yeast Infection) & ``Oh my goodness this itches quite a bit'' & 3 & 0.1428 & night $-0.27$, not $-0.26$, bit $+0.26$, itching $-0.22$ & C \\
+315 & Etonogestrel (Birth Control) & ``Very positive experience'' & 10 & 0.7325 & used $+0.52$, went $-0.51$, no $+0.48$ & P \\
+455 & Tramadol (Depression) & ``there is a reason the government has made Tramadol'' & 10 & 0.9953 & best $+1.21$, drug $-0.49$, anxiety $+0.33$ & P \\
+644 & Metronidazole (Bacterial Vaginitis) & ``Within a few days the smell and itching went away'' & 8 & 0.6662 & little $+0.25$, away $+0.24$, just $-0.21$ & P \\
+813 & Paxil (Anxiety) & ``This medication has worked for me for over five years'' & 9 & 0.9147 & over $+0.45$, anxiety $+0.34$, started $-0.33$ & P \\
+979 & Copaxone (Multiple Sclerosis) & ``I started Copaxone a couple of months after being diagnosed'' & 9 & 0.5192 & symptoms $-0.38$, time $-0.27$, months $-0.24$ & P \\
+1138 & Viagra (Erectile Dysfunction) & ``Not bad'' & 6 & 0.3934 & not bad $+0.50$, bad $-0.26$, not $-0.12$ & C \\
+1318 & Acetaminophen / Hydrocodone (Pain) & ``they really work and help out with pain'' & 10 & 0.5583 & work $-0.80$, help $-0.74$, really $+0.25$ & U \\
+1485 & Mirtazapine (PTSD) & ``Instant side effects, all extreme'' & 1 & 0.1720 & not $-0.35$, horrible $-0.32$, off $-0.22$ & C \\
+1643 & Dilantin (Seizures) & ``I think I might be allergic to this medicine'' & 4 & 0.4259 & medicine $-0.79$, allergic $-0.59$, hives $-0.31$ & C \\
+1815 & Sucralfate (Duodenal Ulcer) & ``Very effective for duodenal ulcer flare up'' & 9 & 0.9387 & water $+0.29$, only $+0.17$, really $+0.17$ & P \\
+1986 & Doxycycline (Acne) & ``I broke out terribly with trying every remedy'' & 9 & 0.9972 & recommend $+0.98$, highly $+0.88$, highly recommend $+0.88$ & C \\
+2158 & Buprenorphine / Naloxone (Opiate Dependence) & ``Finally found suboxone 7 years ago'' & 10 & 0.9982 & life $+0.89$, no effects $+0.56$, saved $+0.54$ & C \\
+2359 & Bevacizumab (Glioblastoma) & ``Surgery, Temodar and radiation worked for first couple'' & 10 & 0.9714 & recommend $+0.71$, highly recommend $+0.63$, highly $+0.62$ & C \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+
 \subsection{Clinical Relevance, Interpretability, and Regulatory Deployment Assessment}
 The intended use is an asynchronous triage layer for patient-reported medication diaries submitted two to four weeks after a prescription, not an automated prescribing tool. Clinical pharmacists would use the screening threshold ($t = 0.305$, sensitivity 0.9514, NPV 0.8363) or the cost-sensitive adverse detector (sensitivity 0.8584, NPV 0.9488) to prioritize phone outreach for likely non-responders and severe intolerance, while specialty clinics auditing adherence would apply the confirmation threshold ($t = 0.655$, specificity 0.8120, PPV 0.8889) to limit alert fatigue. Because helpfulness votes accumulate after a review is posted and are absent at intake, the deployable model is the variant without \texttt{usefulCount}, which retains 0.8574 de-duplicated ROC-AUC.
 
-Integrated Gradients computed on the champion itself (Figure~\ref{fig:interp_fairness}(a), completeness residual 0.000067) ranks \texttt{useful\_count\_log} first (mean absolute logit attribution 0.5653), followed by the narrative axes \texttt{review\_svd\_02} (0.4904) and \texttt{review\_svd\_25} (0.3981), with the drug prior (0.3058), word count (0.2878), and review year (0.2573) also among the top eight, which confirms that a post-hoc engagement signal drives part of the full model. A qualitative audit of 15 de-duplicated test cases finds clinically coherent token evidence in most of them. Case \#0 (\emph{Mirtazapine}, depression, rating 10, $\hat{p} = 0.9970$) is driven by \texttt{saved} ($+0.9753$) and \texttt{life} ($+0.9388$), case \#1986 (\emph{Doxycycline}, acne, $\hat{p} = 0.9972$) by \texttt{highly recommend} ($+0.8789$), and case \#1643 (\emph{Dilantin}, seizures, rating 4, $\hat{p} = 0.4259$) by \texttt{allergic} ($-0.5919$) and \texttt{hives} ($-0.3134$), consistent with known phenytoin hypersensitivity. The audit also exposes an unreliable explanation: in case \#1318 (\emph{Hydrocodone}, pain, rating 10) the words \texttt{work} ($-0.7969$) and \texttt{help} ($-0.7430$) push the prediction down although the patient praises the drug, plausibly because these words often co-occur with negations such as \texttt{did not work} in the training text that shaped the linear SVD axes. No domain expert was available, so these judgments remain the authors' own.
+Integrated Gradients computed on the champion itself (Figure~\ref{fig:interp_fairness}(a), completeness residual 0.000067) ranks \texttt{useful\_count\_log} first (mean absolute logit attribution 0.5653), followed by the narrative axes \texttt{review\_svd\_02} (0.4904) and \texttt{review\_svd\_25} (0.3981), with the drug prior (0.3058), word count (0.2878), and review year (0.2573) also among the top eight, which confirms that a post-hoc engagement signal drives part of the full model. Table~\ref{tab:cases} lists the input, output, and explanation of all 15 audited de-duplicated test cases: all 15 predictions are correct at $t = 0.5$, 8 explanations are clinically coherent, 6 mix clinical terms with generic words such as \texttt{used} or \texttt{water}, and 1 is unreliable. Case \#0 (\emph{Mirtazapine}, depression, rating 10, $\hat{p} = 0.9970$) is driven by \texttt{saved} ($+0.9753$) and \texttt{life} ($+0.9388$), case \#1986 (\emph{Doxycycline}, acne, $\hat{p} = 0.9972$) by \texttt{highly recommend} ($+0.8789$), and case \#1643 (\emph{Dilantin}, seizures, rating 4, $\hat{p} = 0.4259$) by \texttt{allergic} ($-0.5919$) and \texttt{hives} ($-0.3134$), consistent with known phenytoin hypersensitivity. The audit also exposes an unreliable explanation: in case \#1318 (\emph{Hydrocodone}, pain, rating 10) the words \texttt{work} ($-0.7969$) and \texttt{help} ($-0.7430$) push the prediction down although the patient praises the drug, plausibly because these words often co-occur with negations such as \texttt{did not work} in the training text that shaped the linear SVD axes. No domain expert was available, so these judgments remain the authors' own.
 
 Five held-out failures illustrate concrete hazards. Case \#18 (\emph{Klonopin}, bipolar disorder, rating 6, $\hat{p} = 0.9507$) is an efficacy-tolerance dissociation where \texttt{helps} ($+0.4368$) outweighs \texttt{severe} ($-0.4836$) in a review describing loss of efficacy, which could prolong an ineffective regimen unless a pharmacist confirms the trajectory. Case \#276 (oral contraceptive, rating 9, $\hat{p} = 0.0183$) describes constant nausea and severe anxiety (\texttt{horrible} $-0.2909$) despite a high rating, a noisy label that a reviewer would catch from the highlighted text. Case \#291 (\emph{Bisacodyl}, rating 10, $\hat{p} = 0.0810$) is a thirteen-word report whose negation is misread, which motivates flagging reviews under 18 words as insufficient evidence. Case \#1186 (\emph{Prazosin} for nightmares, a rare indication, rating 8, $\hat{p} = 0.2925$) is penalized for \texttt{stop taking} ($-0.2044$) in a report of partial response, so low-support conditions need specialist review. Case \#866 (\emph{Escitalopram}, rating 6, $\hat{p} = 0.9141$) is pushed upward by helpfulness votes ($+0.7638$), the post-hoc shortcut removed in the deployable variant; in all five cases the calibrated probability and the token highlights let a clinician detect the error.
 
